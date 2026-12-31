@@ -73,20 +73,20 @@ def eprint(*args, **kwargs):
 # Get the kernel table list from the kernel.org website
 r = requests.get('https://www.kernel.org/')
 soup = BeautifulSoup(r.content, "lxml")
-tables = soup.findChildren('table')
+tables = soup.find_all('table')
 my_table = tables[2]
-tr_table = my_table.findChildren('tr')
+tr_table = my_table.find_all('tr')
 
 
 # clean the html table and get the version number
 def get_version_number(tr_html):
     # get list of td
-    tr_html = tr_html.findChildren('td')
+    tr_html = tr_html.find_all('td')
     # td 1 contains the kernel number
     tr_html = tr_html[1]
     # get the kernel number inside strong tag
-    for node in tr_html.findAll('strong'):
-        tr_html_number = ''.join(node.findAll(text=True))
+    for node in tr_html.find_all('strong'):
+        tr_html_number = ''.join(node.find_all(string=True))
     return tr_html_number
 
 
